@@ -17,7 +17,7 @@
 - 说明改了什么、为什么，以及如何验证。
 - 保持改动范围小；不要顺手格式化无关文件。
 - 新增配置项请写默认值，避免写死本机盘符路径。
-- 使用说明书有界面变化时，请同步 `docs/user-guide.md`（需要 Word 时运行 `python scripts/gen-user-guide-docx.py`，产物为 `docs/补阙-产品使用说明书.docx`）。
+- 使用说明书有界面变化时，请同步 `docs/user-guide.md` 和 `docs/补阙-产品使用说明书.docx`。
 
 ## 行为
 

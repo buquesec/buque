@@ -17,7 +17,7 @@
 技术设计见 `docs/design/overall-design.md`。  
 **当前已实现功能（对照前端菜单）**：[docs/implemented-features.md](./docs/implemented-features.md)。  
 产品介绍 PPT：[docs/漏洞管理系统-产品介绍.pptx](./docs/漏洞管理系统-产品介绍.pptx)。  
-**使用说明书**：[docs/user-guide.md](./docs/user-guide.md)（Markdown）｜ [docs/补阙-产品使用说明书.docx](./docs/补阙-产品使用说明书.docx)（Word，含截图）。重新生成 Word：`python scripts/gen-user-guide-docx.py`。截图：`VULN_GUIDE_PASSWORD=... python scripts/capture-user-guide-screens.py`（安装包界面把 `VULN_GUIDE_BASE` 设为 `http://127.0.0.1:8080`）。
+**使用说明书**：[docs/user-guide.md](./docs/user-guide.md)（Markdown）｜ [docs/补阙-产品使用说明书.docx](./docs/补阙-产品使用说明书.docx)（Word，含截图）。
 
 ## 环境要求
 

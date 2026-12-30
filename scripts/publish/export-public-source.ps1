@@ -55,7 +55,8 @@ function Test-Excluded([string]$rel) {
     if ($norm -eq ".env" -or $norm.StartsWith(".env.")) {
         if ($norm -ne ".env.example") { return $true }
     }
-    if ($norm -match '\.(lic|pem|key)$') { return $true }
+    # .py 是生成文档和发版的辅助脚本，公开仓只放能编译运行的产品源码
+    if ($norm -match '\.(lic|pem|key|py)$') { return $true }
     if ($norm -eq "credentials.json") { return $true }
     return $false
 }
