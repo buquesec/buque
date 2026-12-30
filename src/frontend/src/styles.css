@@ -1,0 +1,530 @@
+/* 全站按深色值守台：近黑底、细边、蓝色只给当前项和主按钮。一级在顶栏，二级在左侧。 */
+html.dark {
+  color-scheme: dark;
+  --bg: #070d14;
+  --bg-elevated: #101820;
+  --chrome: #0b121b;
+  --sidebar: #0b121b;
+  --border: #1c2836;
+  --border-strong: #243044;
+  --text: #d6deea;
+  --muted: #8ea0b5;
+  --accent: #4c9aff;
+  --accent-hover: #7eb6ff;
+  --accent-soft: #132033;
+  --danger: #f6726a;
+  --warning: #facb3d;
+  --header-h: 40px;
+  --sidebar-w: 72px;
+  --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --radius: 0px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --header-from: #0b121b;
+  --header-to: #0b121b;
+  --sidebar-from: #0b121b;
+  --sidebar-to: #0b121b;
+  --nav-text: #8ea0b5;
+  --nav-strong: #f4f7fb;
+  --nav-muted: #8ea0b5;
+  --nav-faint: #6e8198;
+  --nav-active: #4c9aff;
+  --nav-group: #d6deea;
+  --nav-group-hover: #f4f7fb;
+  --nav-group-active: #4c9aff;
+  --nav-parent: #7eb6ff;
+  --nav-hover-bg: #132033;
+  --nav-active-bg: #132033;
+  --nav-active-bg-strong: #132033;
+  --nav-ring: #1e3a5f;
+  --nav-line: #1c2836;
+  --branch: #243044;
+  --branch-active: #4c9aff;
+  --table-bg: #101820;
+  --table-header: #0b121b;
+  --table-hover: #102033;
+  --table-stripe: #0c1520;
+  --table-header-text: #8ea0b5;
+  --input-bg: #070d14;
+  --dialog-bg: #0b121b;
+  --menu-bg: #0b121b;
+  --code-bg: #070d14;
+  --code-text: #d6deea;
+  --topbar-from: #0b121b;
+  --topbar-to: #0b121b;
+  --filter-from: #101820;
+  --filter-to: #101820;
+  --desc-label: #0b121b;
+  --collapse-bg: #101820;
+  --collapse-content: #070d14;
+  --scrollbar: #243044;
+  --focus: #4c9aff;
+  --btn: #1f6feb;
+  --btn-hover: #388bfd;
+  --btn-active: #1a5fd0;
+  --btn-ink: #ffffff;
+  --text-regular: #d6deea;
+  --placeholder: #6e8198;
+  --overlay: #0b121b;
+  --fixed-shadow: -6px 0 16px rgba(0, 0, 0, 0.45);
+  --card-highlight: transparent;
+  --login-from: #0b121b;
+  --login-to: #0b121b;
+
+  --el-color-primary: #4c9aff;
+  --el-color-primary-light-3: #7eb6ff;
+  --el-color-primary-light-5: #9cc7ff;
+  --el-color-primary-light-7: #16325c;
+  --el-color-primary-light-8: #132033;
+  --el-color-primary-light-9: #102033;
+  --el-color-primary-dark-2: #1f6feb;
+  --el-border-radius-base: 0px;
+  --el-border-radius-small: 0px;
+  --el-border-radius-round: 2px;
+  --el-bg-color: var(--chrome);
+  --el-bg-color-overlay: var(--overlay);
+  --el-bg-color-page: var(--bg);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--text-regular);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: var(--placeholder);
+  --el-border-color: var(--border);
+  --el-border-color-light: #1c2836;
+  --el-border-color-lighter: #1c2836;
+  --el-border-color-extra-light: #162030;
+  --el-fill-color: #162030;
+  --el-fill-color-light: #132033;
+  --el-fill-color-lighter: #101820;
+  --el-fill-color-blank: #101820;
+  --el-fill-color-dark: #243044;
+  --el-mask-color: rgba(0, 0, 0, 0.65);
+  --el-box-shadow: var(--shadow);
+  --el-box-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #ecf1f9;
+  --bg-elevated: #ffffff;
+  --chrome: #ffffff;
+  --sidebar: #f7f9fc;
+  --border: #e3e8f2;
+  --border-strong: #c5d0e0;
+  --text: #1a2332;
+  --muted: #516381;
+  --accent: #0b64dd;
+  --accent-hover: #084ea8;
+  --accent-soft: #e8f1ff;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --header-h: 40px;
+  --sidebar-w: 72px;
+  --radius: 0px;
+  --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --shadow: 0 8px 24px rgba(7, 16, 31, 0.08);
+  --header-from: #ffffff;
+  --header-to: #ffffff;
+  --sidebar-from: #f7f9fc;
+  --sidebar-to: #f7f9fc;
+  --nav-text: #516381;
+  --nav-strong: #1a2332;
+  --nav-muted: #516381;
+  --nav-faint: #7b8da6;
+  --nav-active: #0b64dd;
+  --nav-group: #1a2332;
+  --nav-group-hover: #0b64dd;
+  --nav-group-active: #0b64dd;
+  --nav-parent: #0b64dd;
+  --nav-hover-bg: #e8f1ff;
+  --nav-active-bg: #e8f1ff;
+  --nav-active-bg-strong: #e8f1ff;
+  --nav-ring: #b9d4fb;
+  --nav-line: #e3e8f2;
+  --branch: #c5d0e0;
+  --branch-active: #0b64dd;
+  --table-bg: #ffffff;
+  --table-header: #f7f9fc;
+  --table-hover: #e8f1ff;
+  --table-stripe: #f7f9fc;
+  --table-header-text: #516381;
+  --input-bg: #ffffff;
+  --dialog-bg: #ffffff;
+  --menu-bg: #ffffff;
+  --code-bg: #f4f7fb;
+  --code-text: #1f2a37;
+  --topbar-from: rgba(255, 255, 255, 0.96);
+  --topbar-to: rgba(247, 249, 252, 0.94);
+  --filter-from: #ffffff;
+  --filter-to: #f7f9fc;
+  --desc-label: #f4f7fb;
+  --collapse-bg: #ffffff;
+  --collapse-content: #f7f9fc;
+  --scrollbar: #c5d0dc;
+  --focus: #0b64dd;
+  --btn: #0b64dd;
+  --btn-hover: #084ea8;
+  --btn-active: #063d86;
+  --btn-ink: #ffffff;
+  --text-regular: #384861;
+  --placeholder: #7b8da6;
+  --overlay: #ffffff;
+  --fixed-shadow: -6px 0 16px rgba(31, 42, 55, 0.08);
+  --card-highlight: transparent;
+  --login-from: #ffffff;
+  --login-to: #ffffff;
+
+  --el-color-primary: #0b64dd;
+  --el-color-primary-light-3: #3d82e6;
+  --el-color-primary-light-5: #6ea3ee;
+  --el-color-primary-light-7: #d9e8ff;
+  --el-color-primary-light-8: #e8f1ff;
+  --el-color-primary-light-9: #f3f8ff;
+  --el-color-primary-dark-2: #084ea8;
+  --el-border-radius-base: 0px;
+  --el-border-radius-small: 0px;
+  --el-border-radius-round: 2px;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-bg-color-page: var(--bg);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--text-regular);
+  --el-text-color-secondary: var(--muted);
+  --el-text-color-placeholder: var(--placeholder);
+  --el-border-color: var(--border);
+  --el-border-color-light: #e4ebf2;
+  --el-border-color-lighter: #eef3f8;
+  --el-border-color-extra-light: #f7f9fc;
+  --el-fill-color: #f4f7fb;
+  --el-fill-color-light: #f7f9fc;
+  --el-fill-color-lighter: #fbfcfe;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-dark: #e4ebf2;
+  --el-mask-color: rgba(31, 42, 55, 0.45);
+  --el-box-shadow: var(--shadow);
+  --el-box-shadow-light: 0 4px 16px rgba(31, 42, 55, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  height: 100%;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+.page {
+  padding: 0;
+}
+
+.page-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-topbar h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.page-body {
+  padding: 16px 20px 28px;
+  min-width: 0;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.stat-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  min-width: 120px;
+}
+
+.stat-card .label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-card .value {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.proto-card {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  color: var(--text);
+}
+
+.proto-card .el-card__header {
+  border-bottom-color: var(--border) !important;
+  color: var(--text);
+}
+
+.filter-card {
+  background: var(--bg-elevated) !important;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1100px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px 8px;
+}
+
+.chart-card .card-h {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.chart-box {
+  height: 220px;
+}
+
+/* Tables: quieter borders, denser ops feel — opaque surfaces (no see-through on scroll) */
+.el-table {
+  --el-table-bg-color: var(--table-bg);
+  --el-table-tr-bg-color: var(--table-bg);
+  --el-table-header-bg-color: var(--table-header);
+  --el-table-row-hover-bg-color: var(--table-hover);
+  --el-table-border-color: var(--border);
+  --el-table-text-color: var(--text);
+  --el-table-header-text-color: var(--table-header-text);
+  background: var(--table-bg) !important;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  background-color: var(--table-header) !important;
+}
+
+.el-table .cell {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.el-table .el-table__cell {
+  overflow: hidden;
+  background-color: var(--table-bg);
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
+  background-color: var(--table-stripe) !important;
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background-color: var(--table-hover) !important;
+}
+
+.el-table .ops {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 4px;
+}
+
+/* Fixed 操作列：不透明底，横向滚动时不透出下层文字 */
+.el-table__fixed,
+.el-table__fixed-right,
+.el-table__fixed-right-patch {
+  background-color: var(--table-bg) !important;
+}
+.el-table__fixed-right {
+  box-shadow: var(--fixed-shadow);
+}
+.el-table__fixed-right::before,
+.el-table__fixed::before {
+  background-color: transparent !important;
+}
+.el-table__fixed .el-table__fixed-header-wrapper,
+.el-table__fixed .el-table__fixed-body-wrapper,
+.el-table__fixed-right .el-table__fixed-header-wrapper,
+.el-table__fixed-right .el-table__fixed-body-wrapper {
+  background-color: var(--table-bg) !important;
+}
+.el-table__fixed th.el-table__cell,
+.el-table__fixed-right th.el-table__cell {
+  background-color: var(--table-header) !important;
+}
+.el-table__fixed td.el-table__cell,
+.el-table__fixed-right td.el-table__cell {
+  background-color: var(--table-bg) !important;
+}
+.el-table__fixed .el-table__body tr.el-table__row--striped > td.el-table__cell,
+.el-table__fixed-right .el-table__body tr.el-table__row--striped > td.el-table__cell {
+  background-color: var(--table-stripe) !important;
+}
+.el-table__fixed .el-table__body tr:hover > td.el-table__cell,
+.el-table__fixed-right .el-table__body tr:hover > td.el-table__cell {
+  background-color: var(--table-hover) !important;
+}
+
+.el-card {
+  --el-card-bg-color: var(--bg-elevated);
+}
+
+.el-dialog,
+.el-drawer {
+  --el-dialog-bg-color: var(--dialog-bg);
+  --el-drawer-bg-color: var(--dialog-bg);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background-color: var(--input-bg) !important;
+  box-shadow: 0 0 0 1px var(--border) inset !important;
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--border-strong) inset !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--focus) inset !important;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--btn);
+  --el-button-border-color: var(--btn);
+  --el-button-hover-bg-color: var(--btn-hover);
+  --el-button-hover-border-color: var(--btn-hover);
+  --el-button-active-bg-color: var(--btn-active);
+  --el-button-active-border-color: var(--btn-active);
+  --el-button-text-color: var(--btn-ink);
+  --el-button-hover-text-color: var(--btn-ink);
+}
+
+.el-button.is-link {
+  --el-button-text-color: var(--accent);
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--btn) !important;
+  color: var(--btn-ink) !important;
+}
+
+.el-tag {
+  border-color: transparent;
+}
+
+.el-menu,
+.el-dropdown-menu {
+  background: var(--menu-bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.text-block,
+.hint-box,
+.code-block,
+.mono-block {
+  background: var(--code-bg) !important;
+  border-color: var(--border) !important;
+  color: var(--code-text) !important;
+}
+
+.el-descriptions {
+  --el-descriptions-item-bordered-label-background: var(--desc-label);
+  --el-fill-color-blank: var(--bg-elevated);
+}
+
+.el-descriptions__body .el-descriptions__table.is-bordered .el-descriptions__cell {
+  border-color: var(--border) !important;
+}
+
+.el-collapse {
+  --el-collapse-header-bg-color: var(--collapse-bg);
+  --el-collapse-content-bg-color: var(--collapse-content);
+  border-color: var(--border);
+}
+
+.el-empty__description p {
+  color: var(--muted);
+}
+
+/* 列表行内操作用固定图标。没权限不放这一格；当前状态不能做的仍占位，灰色且不可点。列宽按 36 + 个数 * 28。 */
+.row-ops {
+  display: inline-flex;
+  align-items: center;
+}

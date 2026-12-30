@@ -1,0 +1,1 @@
+ALTER TABLE vpt_model ADD COLUMN IF NOT EXISTS whitelist_soon_days INT NOT NULL DEFAULT 7;

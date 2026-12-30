@@ -1,0 +1,24 @@
+# 2.0.0 起公开完整可编译源码。本文件是排除清单，不再是白名单。
+# 路径相对仓库根目录。目录以 / 结尾。测试报告和截图不进公开仓。
+
+.git/
+.cursor/
+.env
+.env.local
+data/
+uploads/
+release/
+node_modules/
+target/
+dist/
+secrets/
+**/node_modules/
+**/target/
+**/dist/
+docs/design/
+docs/requirements/
+docs/releases/*-test-report.md
+docs/releases/*/
+docs/templates/
+docs/*.pptx
+scripts/deploy/env.ps1

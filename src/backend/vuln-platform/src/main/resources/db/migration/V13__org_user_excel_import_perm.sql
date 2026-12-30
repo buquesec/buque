@@ -1,0 +1,9 @@
+INSERT INTO role_menu (role_id, menu_code)
+SELECT 1, code
+FROM (VALUES
+    ('system.org.import'),
+    ('system.users.import')
+) AS t(code)
+WHERE NOT EXISTS (
+    SELECT 1 FROM role_menu rm WHERE rm.role_id = 1 AND rm.menu_code = t.code
+);

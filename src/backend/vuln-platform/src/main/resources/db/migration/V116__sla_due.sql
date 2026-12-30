@@ -1,0 +1,17 @@
+-- 处置时限：按第一次定级起算，开关打开后到期未关闭的按模块推进待办。
+
+ALTER TABLE vpt_model
+    ADD COLUMN IF NOT EXISTS sla_push_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS sla_p0_days INTEGER NOT NULL DEFAULT 7,
+    ADD COLUMN IF NOT EXISTS sla_p1_days INTEGER NOT NULL DEFAULT 15,
+    ADD COLUMN IF NOT EXISTS sla_p2_days INTEGER NOT NULL DEFAULT 30,
+    ADD COLUMN IF NOT EXISTS sla_p3_days INTEGER NOT NULL DEFAULT 90;
+
+ALTER TABLE vulnerability
+    ADD COLUMN IF NOT EXISTS vpt_rated_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS sla_due_at DATE,
+    ADD COLUMN IF NOT EXISTS sla_todo_pushed BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE INDEX IF NOT EXISTS idx_vuln_sla_due
+    ON vulnerability (sla_due_at)
+    WHERE deleted_at IS NULL AND sla_todo_pushed = FALSE AND sla_due_at IS NOT NULL;

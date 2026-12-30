@@ -1,0 +1,81 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: buque-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vuln_mgmt
+      POSTGRES_USER: vuln
+      POSTGRES_PASSWORD: ${VULN_PG_PASSWORD:-vuln_test_2026}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vuln -d vuln_mgmt"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    container_name: buque-minio
+    restart: unless-stopped
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${VULN_S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${VULN_S3_SECRET_KEY}
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/minio:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: buque:${BUQUE_VERSION:-2.0.0}
+    container_name: buque-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    ports:
+      - "${BUQUE_PORT:-8080}:8080"
+    environment:
+      VULN_PG_HOST: postgres
+      VULN_PG_PORT: "5432"
+      VULN_PG_DB: vuln_mgmt
+      VULN_PG_USER: vuln
+      VULN_PG_PASSWORD: ${VULN_PG_PASSWORD:-vuln_test_2026}
+      VULN_UI_URL: ${VULN_UI_URL:-http://127.0.0.1:8080}
+      VULN_UI_STATIC_DIR: /app/frontend
+      VULN_STORAGE_DIR: /app/data/uploads
+      VULN_S3_ENDPOINT: http://minio:9000
+      VULN_S3_BUCKET: ${VULN_S3_BUCKET:-buque}
+      VULN_S3_ACCESS_KEY: ${VULN_S3_ACCESS_KEY}
+      VULN_S3_SECRET_KEY: ${VULN_S3_SECRET_KEY}
+      VULN_S3_REGION: us-east-1
+      VULN_AI_BASE_URL: ${VULN_AI_BASE_URL:-}
+      VULN_AI_API_KEY: ${VULN_AI_API_KEY:-}
+      VULN_AI_MODEL: ${VULN_AI_MODEL:-}
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/uploads:/app/data/uploads
+
+  sonarqube:
+    image: sonarqube:community
+    pull_policy: if_not_present
+    container_name: buque-sonarqube
+    restart: unless-stopped
+    ports:
+      - "${SONAR_PORT:-9000}:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - ${VULN_SONAR_DATA:-${VULN_DATA_ROOT:-./data}/sonarqube}:/opt/sonarqube/data
+      - ${VULN_SONAR_LOGS:-${VULN_DATA_ROOT:-./data}/sonarqube-logs}:/opt/sonarqube/logs
+      - ${VULN_SONAR_EXTENSIONS:-${VULN_DATA_ROOT:-./data}/sonarqube-extensions}:/opt/sonarqube/extensions

@@ -1,0 +1,117 @@
+spring:
+  application:
+    name: vuln-platform
+  profiles:
+    active: test
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      # Scanner 安装包（zip）可达百兆级；Logo 等小文件不受影响
+      max-file-size: 400MB
+      max-request-size: 410MB
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-request: true
+      force-response: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-request: true
+      force-response: true
+  tomcat:
+    uri-encoding: UTF-8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+vuln:
+  ingest:
+    default-match-fields: vendor_vuln_id
+    default-scope-type: APP_SUBSYSTEM
+  storage:
+    dir: ${VULN_STORAGE_DIR:./data}
+    s3:
+      endpoint: ${VULN_S3_ENDPOINT:}
+      bucket: ${VULN_S3_BUCKET:buque}
+      access-key: ${VULN_S3_ACCESS_KEY:}
+      secret-key: ${VULN_S3_SECRET_KEY:}
+      region: ${VULN_S3_REGION:us-east-1}
+  auth:
+    # 无操作空闲超时（分钟）
+    session-idle-timeout-minutes: ${VULN_SESSION_IDLE_MINUTES:30}
+    # 登录后最长存活（分钟）
+    session-max-lifetime-minutes: ${VULN_SESSION_MAX_MINUTES:480}
+    # 仅本地联调允许 X-Username 冒充；生产必须保持 false
+    dev-header:
+      enabled: ${VULN_AUTH_DEV_HEADER:false}
+    login:
+      captcha-after-failures: ${VULN_LOGIN_CAPTCHA_AFTER:1}
+      lock-after-failures: ${VULN_LOGIN_LOCK_AFTER:5}
+      lock-minutes: ${VULN_LOGIN_LOCK_MINUTES:10}
+  sonar:
+    # 可选：本机已解压的 sonar-scanner 根目录（含 bin/），优先于 zip 解压
+    scanner-home: ${VULN_SONAR_SCANNER_HOME:}
+    scan:
+      # CE 分析等待超时（默认 30 分钟）
+      ce-timeout-ms: ${VULN_SONAR_CE_TIMEOUT_MS:1800000}
+      # Community Edition 不支持分支分析，保持 false；Developer+ 可设 true
+      send-branch-name: ${VULN_SONAR_SEND_BRANCH:false}
+  license:
+    # Base64 AES-128/192/256 key, or passphrase (SHA-256 derived). Must match issuance tool.
+    aes-key: ${VULN_LICENSE_AES_KEY:}
+  update:
+    # HMAC-SHA256 passphrase or secret; must match pack-app-update.ps1
+    hmac-key: ${VULN_UPDATE_HMAC_KEY:}
+    install-root: ${VULN_UPDATE_INSTALL_ROOT:}
+    apply-script: ${VULN_UPDATE_SCRIPT:}
+    health-url: ${VULN_UPDATE_HEALTH_URL:http://127.0.0.1:8080/actuator/health}
+  ui:
+    url: ${VULN_UI_URL:http://127.0.0.1:5173}
+    # Release zip: directory of Vite dist (index.html). Empty in local Vite dev.
+    static-dir: ${VULN_UI_STATIC_DIR:}
+  tool-log:
+    dir: ${VULN_TOOL_LOG_DIR:./logs/tool}
+  ops-log:
+    dir: ${VULN_OPS_LOG_DIR:./logs/ops}
+  ai:
+    # OpenAI-compatible chat completions. Disabled or empty key → AI tabs hidden.
+    enabled: ${VULN_AI_ENABLED:true}
+    base-url: ${VULN_AI_BASE_URL:}
+    api-key: ${VULN_AI_API_KEY:}
+    model: ${VULN_AI_MODEL:gpt-4o-mini}
+    timeout-seconds: ${VULN_AI_TIMEOUT:60}
+    auth-type: ${VULN_AI_AUTH_TYPE:BEARER}

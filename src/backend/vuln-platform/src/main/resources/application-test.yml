@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${VULN_PG_HOST:127.0.0.1}:${VULN_PG_PORT:5432}/${VULN_PG_DB:vuln_mgmt}?options=-c%20client_encoding%3DUTF8
+    username: ${VULN_PG_USER:vuln}
+    password: ${VULN_PG_PASSWORD:vuln_test_2026}
+    hikari:
+      maximum-pool-size: 10
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+
+logging:
+  level:
+    com.vuln.platform: INFO
+    org.hibernate.SQL: WARN
+
+vuln:
+  storage:
+    dir: ${VULN_STORAGE_DIR:./data/uploads}
+    s3:
+      endpoint: ${VULN_S3_ENDPOINT:}
+      bucket: ${VULN_S3_BUCKET:buque}
+      access-key: ${VULN_S3_ACCESS_KEY:}
+      secret-key: ${VULN_S3_SECRET_KEY:}
+      region: ${VULN_S3_REGION:us-east-1}
+  auth:
+    session-idle-timeout-minutes: ${VULN_SESSION_IDLE_MINUTES:30}
+    session-max-lifetime-minutes: ${VULN_SESSION_MAX_MINUTES:480}
+  sonar:
+    scanner-home: ${VULN_SONAR_SCANNER_HOME:}
+  license:
+    # Local/dev passphrase only; production must set VULN_LICENSE_AES_KEY
+    aes-key: ${VULN_LICENSE_AES_KEY:vuln-mgmt-dev-license-key}
+  update:
+    hmac-key: ${VULN_UPDATE_HMAC_KEY:vuln-mgmt-dev-update-key}
+    install-root: ${VULN_DATA_ROOT:./data}/app
+    health-url: http://127.0.0.1:8080/actuator/health
+  ui:
+    url: ${VULN_UI_URL:http://127.0.0.1:5173}

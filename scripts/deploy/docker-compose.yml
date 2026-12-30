@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vuln-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vuln_mgmt
+      POSTGRES_USER: vuln
+      POSTGRES_PASSWORD: vuln_test_2026
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vuln -d vuln_mgmt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: vuln-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/redis:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    profiles: ["full"]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: vuln-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: vuln
+      RABBITMQ_DEFAULT_PASS: vuln_test_2026
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/rabbitmq:/var/lib/rabbitmq
+    profiles: ["full"]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.4
+    container_name: vuln-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - ${VULN_DATA_ROOT:-./data}/elasticsearch:/usr/share/elasticsearch/data
+    profiles: ["full"]
+
+networks:
+  default:
+    name: vuln-test-net

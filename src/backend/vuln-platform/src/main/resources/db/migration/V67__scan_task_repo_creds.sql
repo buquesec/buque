@@ -1,0 +1,3 @@
+ALTER TABLE scan_task
+    ADD COLUMN IF NOT EXISTS repo_username VARCHAR(256),
+    ADD COLUMN IF NOT EXISTS repo_password VARCHAR(512);
