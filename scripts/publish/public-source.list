@@ -17,6 +17,8 @@ secrets/
 **/dist/
 docs/design/
 docs/requirements/
+docs/research/
+docs/presales-preview/
 docs/releases/*-test-report.md
 docs/releases/*/
 docs/templates/

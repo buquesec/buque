@@ -29,7 +29,7 @@ cd <本仓库根目录>
 .\scripts\publish\export-public-source.ps1 -Dest D:\pub\buque
 ```
 
-排除清单：`public-source.list`。会去掉 `.git`、`.env`、运行数据、测试报告和截图、设计/需求草稿、本机 `scripts/deploy/env.ps1`、售前 PPT。
+排除清单：`public-source.list`。会去掉 `.git`、`.env`、运行数据、测试报告和截图、设计/需求草稿、第三方产品研究摘录、售前预览图、本机 `scripts/deploy/env.ps1`、售前 PPT。
 
 导出后用仓库自己的 `README.md`、`CONTRIBUTING.md`，不再用「部分源码」那两份覆盖。若公开仓仍要单独封面，可再拷 `PUBLIC_README.md`。
 
@@ -58,6 +58,7 @@ git push -u origin master
 - `.env`、`*.lic`、`data/`、客户通报原文、带真实资产的截图
 - 测试报告 `docs/releases/*-test-report.md` 和对应截图目录
 - 设计文档 `docs/design`、需求草稿 `docs/requirements`
+- 第三方产品研究 `docs/research`、售前预览 `docs/presales-preview`
 - 本机盘符脚本 `scripts/deploy/env.ps1`
 
 ## 私有仓
